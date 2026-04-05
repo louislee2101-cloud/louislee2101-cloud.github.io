@@ -5,30 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Jerry Wen - 运营总监</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
       background-color: #0a1628;
       color: #e8edf5;
       min-height: 100vh;
+    }
+
+    /* 语言切换按钮 */
+    .lang-toggle {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      z-index: 999;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      gap: 8px;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(59,130,246,0.3);
+      color: #b8c8e8;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: linear-gradient(135deg, #1a56db, #3b82f6);
+      color: #fff;
+      border-color: transparent;
     }
 
     .container {
-      max-width: 800px;
+      max-width: 860px;
       width: 90%;
-      padding: 60px 40px;
-      text-align: center;
+      margin: 0 auto;
+      padding: 80px 20px 60px;
     }
 
-    /* 头像区域 */
+    /* 滑入动画 */
+    .slide-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .slide-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 头部 */
+    .header { text-align: center; margin-bottom: 60px; }
+
     .avatar {
       width: 120px;
       height: 120px;
@@ -40,66 +71,118 @@
       font-size: 48px;
       font-weight: bold;
       color: #fff;
-      margin: 0 auto 24px auto;
-      box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+      margin: 0 auto 24px;
+      box-shadow: 0 0 30px rgba(59,130,246,0.4);
     }
 
-    /* 姓名 */
-    h1 {
-      font-size: 2.8rem;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-    }
+    h1 { font-size: 2.8rem; font-weight: 700; color: #fff; letter-spacing: 2px; margin-bottom: 10px; }
 
-    /* 职位标签 */
     .title-badge {
       display: inline-block;
       background: linear-gradient(135deg, #1a56db, #3b82f6);
       color: #fff;
       font-size: 0.95rem;
-      font-weight: 500;
       padding: 6px 20px;
       border-radius: 20px;
-      margin-bottom: 40px;
-      letter-spacing: 1px;
+      margin-bottom: 30px;
     }
 
-    /* 分割线 */
     .divider {
-      width: 60px;
-      height: 3px;
+      width: 60px; height: 3px;
       background: linear-gradient(90deg, #1a56db, #3b82f6);
-      margin: 0 auto 40px auto;
+      margin: 0 auto 40px;
       border-radius: 2px;
     }
 
-    /* 简介卡片 */
-    .bio-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(59, 130, 246, 0.2);
+    /* 卡片通用 */
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(59,130,246,0.2);
       border-radius: 16px;
       padding: 32px 40px;
-      margin-bottom: 40px;
+      margin-bottom: 32px;
       backdrop-filter: blur(10px);
     }
 
+    .card h2 {
+      font-size: 1rem;
+      color: #6b8ab8;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    /* 简介 */
     .bio-card p {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       line-height: 1.9;
       color: #b8c8e8;
     }
 
-    /* 联系方式 */
-    .contact-section h3 {
-      font-size: 0.85rem;
-      color: #6b8ab8;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 16px;
+    /* 技能标签 */
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill-tag {
+      background: rgba(59,130,246,0.15);
+      border: 1px solid rgba(59,130,246,0.35);
+      color: #7eb3f8;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+    .skill-tag:hover {
+      background: linear-gradient(135deg, #1a56db, #3b82f6);
+      color: #fff;
+      border-color: transparent;
     }
 
+    /* 工作经历 */
+    .timeline { position: relative; padding-left: 24px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, #1a56db, transparent);
+    }
+    .timeline-item { position: relative; margin-bottom: 24px; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -21px; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #3b82f6;
+      box-shadow: 0 0 8px rgba(59,130,246,0.6);
+    }
+    .timeline-item h3 { font-size: 1.05rem; color: #fff; margin-bottom: 4px; }
+    .timeline-item .company { color: #3b82f6; font-size: 0.95rem; margin-bottom: 4px; }
+    .timeline-item .period { color: #6b8ab8; font-size: 0.85rem; }
+
+    /* 社交媒体 */
+    .social-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(59,130,246,0.3);
+      color: #b8c8e8;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+    .social-btn:hover {
+      background: linear-gradient(135deg, #1a56db, #3b82f6);
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59,130,246,0.4);
+    }
+
+    /* 联系 */
     .contact-btn {
       display: inline-flex;
       align-items: center;
@@ -107,59 +190,114 @@
       background: linear-gradient(135deg, #1a56db, #3b82f6);
       color: #fff;
       text-decoration: none;
-      padding: 12px 28px;
+      padding: 12px 32px;
       border-radius: 30px;
       font-size: 1rem;
-      font-weight: 500;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(59,130,246,0.3);
     }
-
     .contact-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.5);
+      box-shadow: 0 8px 30px rgba(59,130,246,0.5);
     }
 
-    /* 底部 */
-    footer {
-      margin-top: 60px;
-      font-size: 0.8rem;
-      color: #3a5080;
-    }
+    footer { text-align: center; margin-top: 60px; font-size: 0.8rem; color: #3a5080; }
+
+    .en { display: none; }
   </style>
 </head>
 <body>
+
+  <!-- 语言切换 -->
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('zh')">中文</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+
   <div class="container">
 
     <!-- 头像 -->
-    <div class="avatar">JW</div>
-
-    <!-- 姓名 -->
-    <h1>Jerry Wen</h1>
-
-    <!-- 职位 -->
-    <div class="title-badge">运营总监</div>
-
-    <div class="divider"></div>
+    <div class="header slide-up">
+      <div class="avatar">JW</div>
+      <h1>Jerry Wen</h1>
+      <div class="title-badge">
+        <span class="zh">运营总监</span>
+        <span class="en">Director of Operations</span>
+      </div>
+      <div class="divider"></div>
+    </div>
 
     <!-- 简介 -->
-    <div class="bio-card">
-      <p>喜欢创新，喜欢一切新鲜的事物。</p>
-      <p>始终保持对世界的好奇心，用开放的思维探索每一个可能性。</p>
+    <div class="card bio-card slide-up">
+      <h2><span class="zh">个人简介</span><span class="en">About Me</span></h2>
+      <p class="zh">喜欢创新，喜欢一切新鲜的事物。始终保持对世界的好奇心，用开放的思维探索每一个可能性。</p>
+      <p class="en">I love innovation and embrace everything new. Always curious about the world, exploring every possibility with an open mind.</p>
     </div>
 
-    <!-- 联系方式 -->
-    <div class="contact-section">
-      <h3>联系我</h3>
-      <a class="contact-btn" href="tel:11223349">
-        📞 11223349
-      </a>
+    <!-- 技能 -->
+    <div class="card slide-up">
+      <h2><span class="zh">专业技能</span><span class="en">Skills</span></h2>
+      <div class="skills-wrap">
+        <span class="skill-tag"><span class="zh">团队管理</span><span class="en">Team Management</span></span>
+        <span class="skill-tag"><span class="zh">市场营销</span><span class="en">Marketing</span></span>
+        <span class="skill-tag"><span class="zh">数据分析</span><span class="en">Data Analysis</span></span>
+        <span class="skill-tag"><span class="zh">电商运营</span><span class="en">E-commerce Operations</span></span>
+      </div>
     </div>
 
-    <footer>
+    <!-- 工作经历 -->
+    <div class="card slide-up">
+      <h2><span class="zh">工作经历</span><span class="en">Experience</span></h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3><span class="zh">运营总监</span><span class="en">Director of Operations</span></h3>
+          <div class="company">TPS <span class="zh">电商公司</span><span class="en">E-commerce</span></div>
+          <div class="period"><span class="zh">至今</span><span class="en">Present</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 社交媒体 -->
+    <div class="card slide-up">
+      <h2><span class="zh">社交媒体</span><span class="en">Social</span></h2>
+      <div class="social-links">
+        <a class="social-btn" href="https://www.linkedin.com/in/JerryAndson" target="_blank">
+          🔗 LinkedIn — JerryAndson
+        </a>
+      </div>
+    </div>
+
+    <!-- 联系 -->
+    <div class="card slide-up" style="text-align:center;">
+      <h2><span class="zh">联系我</span><span class="en">Contact</span></h2>
+      <a class="contact-btn" href="tel:11223349">📞 11223349</a>
+    </div>
+
+    <footer class="slide-up">
       <p>© 2026 Jerry Wen · All rights reserved</p>
     </footer>
 
   </div>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('.zh').forEach(el => el.style.display = lang === 'zh' ? '' : 'none');
+      document.querySelectorAll('.en').forEach(el => el.style.display = lang === 'en' ? '' : 'none');
+      document.querySelectorAll('.lang-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', (lang === 'zh' && i === 0) || (lang === 'en' && i === 1));
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 120);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.slide-up').forEach(el => observer.observe(el));
+  </script>
+
 </body>
 </html>
